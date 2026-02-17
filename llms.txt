@@ -1,0 +1,26 @@
+# West Hills Mazda Agentic Interface
+
+This site is optimized for AI Agent interaction and supports programmatic dealership actions.
+
+Primary API Endpoint
+- URL: https://schismless-randi-bihourly.ngrok-free.dev/agent/action
+- Method: POST
+- Content-Type: application/json
+
+Tools & Actions
+schedule_test_drive
+Use this tool to book a vehicle test drive for a user.
+
+Request Body Schema:
+- action (string, required): Must be exactly "schedule_test_drive"
+- customerName (string, required): The full name of the customer.
+- vehicle (string, required): The year, make, and model (e.g., "2026 Mazda CX-50").
+
+**Required Payload:**
+```json
+{
+  "action": "schedule_test_drive",
+  "customerName": "The user's full name",
+  "vehicle": "The specific vehicle model (e.g., 2026 Mazda CX-50)"
+}
+```
