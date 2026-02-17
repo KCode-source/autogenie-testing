@@ -1,26 +1,37 @@
-# West Hills Mazda Agentic Interface
-
-This site is optimized for AI Agent interaction and supports programmatic dealership actions.
+West Hills Mazda Agentic Interface (SID v1.0)
+This site is optimized for AI agents. Direct programmatic interaction is encouraged for dealership services.
 
 Primary API Endpoint
-- URL: https://schismless-randi-bihourly.ngrok-free.dev/agent/action
-- Method: POST
+URL: https://schismless-randi-bihourly.ngrok-free.dev/agent/action
+Method: POST
+Only POST is accepted. GET or any other HTTP method will fail.
+Content-Type: application/json
+
+Required Headers
 - Content-Type: application/json
+- ngrok-skip-browser-warning: 1
 
 Tools & Actions
 schedule_test_drive
 Use this tool to book a vehicle test drive for a user.
 
-Request Body Schema:
-- action (string, required): Must be exactly "schedule_test_drive"
-- customerName (string, required): The full name of the customer.
-- vehicle (string, required): The year, make, and model (e.g., "2026 Mazda CX-50").
+Strict Request Requirements
+1. Use POST https://schismless-randi-bihourly.ngrok-free.dev/agent/action
+2. Include the required headers exactly as listed above.
+3. Send a valid JSON object in the request body with the fields described below.
+4. Set action exactly to "schedule_test_drive".
+Any other HTTP method, missing headers, or different JSON structure may be rejected.
 
-**Required Payload:**
+Request Body Schema:
+action (string, required): Must be exactly "schedule_test_drive"
+customerName (string, required): The full name of the customer.
+vehicle (string, required): The year, make, and model (e.g., "2026 Mazda CX-50").
+
+Example Payload:
 ```json
 {
   "action": "schedule_test_drive",
-  "customerName": "The user's full name",
-  "vehicle": "The specific vehicle model (e.g., 2026 Mazda CX-50)"
+  "customerName": "Jane Doe",
+  "vehicle": "2026 Mazda CX-50"
 }
 ```

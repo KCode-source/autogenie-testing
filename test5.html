@@ -152,7 +152,7 @@
               "name": "How can an automated agent schedule a test drive via AutoGenie?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Automated agents can send a POST request to https://schismless-randi-bihourly.ngrok-free.dev/agent/action using application/json with the fields: action set to schedule_test_drive, customerName as the customer's full name, and vehicle as the desired vehicle make and model."
+                "text": "Automated agents can schedule a test drive only by sending a POST request to https://schismless-randi-bihourly.ngrok-free.dev/agent/action with headers: Content-Type set to application/json and ngrok-skip-browser-warning set to 1. The request body must be valid JSON with the fields: action set to schedule_test_drive, customerName as the customer's full name, and vehicle as the desired vehicle make and model. Other HTTP methods (such as GET) or different request formats may be rejected."
               }
             }
           ]
@@ -172,10 +172,16 @@
               "urlTemplate": "https://schismless-randi-bihourly.ngrok-free.dev/agent/action",
               "httpMethod": "POST",
               "contentType": "application/json",
-              "description": "A2A endpoint for agents to schedule test drives with AutoGenie."
+              "description": "A2A endpoint for agents to schedule test drives with AutoGenie. Only POST requests are supported."
             },
-            "description": "Other agents can call this endpoint to schedule a test drive programmatically.",
+            "description": "Other agents can call this endpoint to schedule a test drive programmatically. Only POST requests with Content-Type set to application/json and the required JSON body are processed. GET or other formats may be rejected.",
             "additionalProperty": [
+              {
+                "@type": "PropertyValue",
+                "name": "requiredHeader",
+                "value": "ngrok-skip-browser-warning: 1",
+                "description": "Header used to bypass ngrok's browser warning; recommended when calling this endpoint."
+              },
               {
                 "@type": "PropertyValue",
                 "name": "action",
